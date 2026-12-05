@@ -1,0 +1,49 @@
+.portrait-turntable {
+  position: relative;
+  width: min(60vw, 85vh, 740px);
+  aspect-ratio: 1;
+  isolation: isolate;
+  pointer-events: none;
+  filter: drop-shadow(0 26px 44px rgba(0, 0, 0, 0.24));
+}
+
+.portrait-base,
+.portrait-turntable-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.portrait-base {
+  transition: opacity 0.32s ease;
+}
+
+.portrait-turntable-canvas {
+  opacity: 0;
+  will-change: opacity, transform;
+  transform: translateZ(0);
+  transition: opacity 0.24s ease;
+}
+
+.portrait-turntable-canvas[data-ready='true'] {
+  opacity: 1;
+}
+
+.portrait-turntable:has(.portrait-turntable-canvas[data-ready='true']) .portrait-base {
+  opacity: 0;
+}
+
+@media (max-width: 1024px) {
+  .portrait-turntable {
+    width: min(76vw, 65vh, 620px);
+  }
+}
+
+@media (max-width: 640px) {
+  .portrait-turntable {
+    width: min(96vw, 48vh, 420px);
+  }
+}
